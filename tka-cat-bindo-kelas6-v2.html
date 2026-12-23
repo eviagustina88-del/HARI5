@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TKA CAT Bahasa Indonesia SD Kelas 6</title>
+  <style>
+    :root {
+      --primary: #1e40af;
+      --primary-hover: #1d4ed8;
+      --secondary: #0f766e;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --warning: #f59e0b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #1e3a8a, #1e40af);
+      color: #fff;
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .brand-badge {
+      background: rgba(255,255,255,0.18);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem;
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 700; }
+    .brand p { font-size: 0.8rem; opacity: 0.85; }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.15);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .timer-box.urgent {
+      background: var(--danger);
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.75; }
+    }
+
+    /* Container */
+    .container {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Login Card */
+    .login-wrapper {
+      max-width: 560px;
+      margin: 40px auto;
+    }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 28px;
+      border: 1px solid var(--border);
+    }
+    .login-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+    .login-header .icon {
+      width: 64px;
+      height: 64px;
+      background: #dbeafe;
+      color: var(--primary);
+      border-radius: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    .login-header h2 { font-size: 1.45rem; color: var(--primary); }
+    .login-header p { color: var(--muted); font-size: 0.92rem; margin-top: 4px; }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+    .info-pill {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .info-pill strong { display: block; font-size: 1rem; color: var(--primary); }
+    .info-pill span { font-size: 0.78rem; color: var(--muted); }
+
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+    .form-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(30, 64, 175, 0.15);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-warning:hover { background: #d97706; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1.5px solid #cbd5e1;
+    }
+    .btn-outline:hover { background: #f8fafc; }
+    .btn-block { width: 100%; padding: 13px; font-size: 1rem; }
+
+    /* Exam Layout */
+    .exam-grid {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 920px) {
+      .exam-grid { grid-template-columns: 1fr; }
+      .info-grid { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    .student-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: #fff;
+      padding: 12px 18px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .student-strip strong { color: var(--text); }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .q-number { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+    .q-badge {
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .badge-pg { background: #dbeafe; color: #1e40af; }
+    .badge-mcma { background: #fef3c7; color: #92400e; }
+    .badge-kategori { background: #ccfbf1; color: #0f766e; }
+
+    .stimulus-box {
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      border-radius: 8px;
+      padding: 18px 20px;
+      margin-bottom: 20px;
+      font-size: 0.98rem;
+      color: #1e293b;
+      text-align: justify;
+    }
+    .stimulus-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--primary);
+      margin-bottom: 8px;
+      text-align: left;
+    }
+    .stimulus-box p + p { margin-top: 10px; }
+
+    .q-text {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+      color: var(--text);
+    }
+    .q-hint {
+      font-size: 0.84rem;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      padding: 6px 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      display: inline-block;
+    }
+
+    /* Options PG & MCMA */
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s;
+      background: #fff;
+    }
+    .option-item:hover { border-color: #93c5fd; background: #f8fafc; }
+    .option-item.selected {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+    .option-item input {
+      margin-top: 4px;
+      transform: scale(1.2);
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .opt-letter {
+      font-weight: 700;
+      color: var(--primary);
+      min-width: 22px;
+    }
+
+    /* Kategori Table */
+    .kat-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 6px;
+      font-size: 0.94rem;
+    }
+    .kat-table th, .kat-table td {
+      border: 1px solid var(--border);
+      padding: 12px;
+      text-align: left;
+    }
+    .kat-table th {
+      background: #f1f5f9;
+      font-weight: 700;
+      text-align: center;
+    }
+    .kat-table th:first-child { text-align: left; }
+    .kat-table td.center { text-align: center; width: 110px; }
+    .kat-table input[type="radio"] {
+      transform: scale(1.25);
+      accent-color: var(--secondary);
+      cursor: pointer;
+    }
+
+    /* Nav Controls */
+    .nav-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Sidebar Number Grid */
+    .sidebar-card { position: sticky; top: 82px; }
+    .sidebar-card h3 { font-size: 1rem; margin-bottom: 12px; color: var(--primary); }
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+    .num-btn {
+      aspect-ratio: 1;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      color: var(--text);
+      transition: all 0.15s;
+    }
+    .num-btn:hover { border-color: var(--primary); }
+    .num-btn.active {
+      outline: 2.5px solid var(--primary);
+      outline-offset: 1px;
+    }
+    .num-btn.answered {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .num-btn.doubt {
+      background: var(--warning);
+      color: #fff;
+      border-color: var(--warning);
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .legend-item { display: flex; align-items: center; gap: 8px; }
+    .dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      border: 1px solid #cbd5e1;
+      display: inline-block;
+    }
+    .dot.ans { background: var(--primary); border-color: var(--primary); }
+    .dot.dbt { background: var(--warning); border-color: var(--warning); }
+
+    /* Result Section */
+    .result-hero {
+      background: linear-gradient(135deg, #1e3a8a, #0f766e);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+    .sync-status {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.85rem;
+      background: rgba(255,255,255,0.18);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.18);
+      border: 4px solid #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .score-circle strong { font-size: 2.2rem; line-height: 1; }
+    .score-circle span { font-size: 0.8rem; opacity: 0.9; margin-top: 4px; }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      text-align: center;
+    }
+    .stat-card strong { font-size: 1.5rem; display: block; }
+    .stat-card.ok strong { color: var(--success); }
+    .stat-card.err strong { color: var(--danger); }
+    .stat-card.emp strong { color: var(--muted); }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .review-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--muted);
+      border-radius: 10px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .review-card.correct { border-left-color: var(--success); }
+    .review-card.wrong { border-left-color: var(--danger); }
+    .review-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .status-tag {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+    }
+    .tag-ok { background: #dcfce7; color: #166534; }
+    .tag-err { background: #fee2e2; color: #991b1b; }
+    .explain-box {
+      margin-top: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.9rem;
+    }
+
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .review-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-badge">CAT TKA</div>
+      <div>
+        <h1>Tes Kemampuan Akademik — Bahasa Indonesia SD Kelas 6</h1>
+        <p>Pilihan Ganda • PG Kompleks MCMA • PG Kompleks Kategori</p>
+      </div>
+    </div>
+    <div id="timerBox" class="timer-box hidden">
+      <span>Sisa Waktu:</span>
+      <span id="timerDisplay">60:00</span>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HALAMAN LOGIN / IDENTITAS (TANPA TOKEN) -->
+    <section id="loginSection" class="login-wrapper">
+      <div class="card">
+        <div class="login-header">
+          <div class="icon">📘</div>
+          <h2>Identitas Peserta Ujian</h2>
+          <p>Silakan lengkapi data diri di bawah ini sebelum memulai tes.</p>
+        </div>
+
+        <div class="info-grid">
+          <div class="info-pill">
+            <strong>30 Soal</strong>
+            <span>PG, MCMA & Kategori</span>
+          </div>
+          <div class="info-pill">
+            <strong>60 Menit</strong>
+            <span>Timer Otomatis</span>
+          </div>
+          <div class="info-pill">
+            <strong>Tanpa Token</strong>
+            <span>Langsung Mulai</span>
+          </div>
+        </div>
+
+        <form id="loginForm">
+          <div class="form-group">
+            <label for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" required placeholder="Contoh: Budi Santoso" />
+          </div>
+          <div class="form-group">
+            <label for="tglLahir">Tanggal Lahir *</label>
+            <input type="date" id="tglLahir" required />
+          </div>
+          <div class="form-group">
+            <label for="sekolah">Asal Sekolah *</label>
+            <input type="text" id="sekolah" required placeholder="Contoh: SDN Harapan Bangsa 01" />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Mulai Ujian Sekarang</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 2. HALAMAN UJIAN CAT -->
+    <section id="examSection" class="hidden">
+      <div class="student-strip" id="studentStrip"></div>
+
+      <div class="exam-grid">
+        <!-- Panel Soal -->
+        <div class="card">
+          <div class="q-header">
+            <div class="q-number" id="qNumber">Soal No. 1 / 30</div>
+            <div class="q-badge badge-pg" id="qBadge">Pilihan Ganda</div>
+          </div>
+
+          <div id="stimulusContainer" class="stimulus-box hidden"></div>
+          <div id="qText" class="q-text"></div>
+          <div id="qHint" class="q-hint hidden"></div>
+          <div id="optionsContainer"></div>
+
+          <div class="nav-controls">
+            <button type="button" class="btn btn-outline" id="btnPrev">← Sebelumnya</button>
+            <button type="button" class="btn btn-warning" id="btnDoubt">Ragu-Ragu</button>
+            <button type="button" class="btn btn-primary" id="btnNext">Selanjutnya →</button>
+          </div>
+        </div>
+
+        <!-- Sidebar Nomor -->
+        <aside class="card sidebar-card">
+          <h3>Daftar Soal (1–30)</h3>
+          <div class="num-grid" id="numGrid"></div>
+          <div class="legend">
+            <div class="legend-item"><span class="dot ans"></span> Sudah dijawab</div>
+            <div class="legend-item"><span class="dot dbt"></span> Ragu-ragu</div>
+            <div class="legend-item"><span class="dot"></span> Belum dijawab</div>
+          </div>
+          <button type="button" class="btn btn-success btn-block" id="btnFinish">Selesai & Lihat Skor</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 3. HALAMAN HASIL & PEMBAHASAN -->
+    <section id="resultSection" class="hidden">
+      <div class="result-hero">
+        <div>
+          <h2 style="font-size:1.6rem; margin-bottom:6px;">Hasil Evaluasi TKA Bahasa Indonesia</h2>
+          <div id="resultStudentInfo" style="opacity:0.92; font-size:0.95rem;"></div>
+          <div id="resultTimeInfo" style="opacity:0.85; font-size:0.88rem; margin-top:4px;"></div>
+          <div id="syncStatus" class="sync-status no-print">⏳ Mengirim hasil ke server...</div>
+        </div>
+        <div class="score-circle">
+          <strong id="finalScore">0</strong>
+          <span>Nilai Akhir</span>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-card ok"><strong id="statBenar">0</strong><span>Jawaban Benar</span></div>
+        <div class="stat-card err"><strong id="statSalah">0</strong><span>Jawaban Salah</span></div>
+        <div class="stat-card emp"><strong id="statKosong">0</strong><span>Tidak Dijawab</span></div>
+        <div class="stat-card"><strong>30</strong><span>Total Soal</span></div>
+      </div>
+
+      <div class="filter-bar no-print">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-primary" onclick="filterReview('all')">Semua (30)</button>
+          <button class="btn btn-outline" onclick="filterReview('correct')">Benar</button>
+          <button class="btn btn-outline" onclick="filterReview('wrong')">Salah / Kosong</button>
+        </div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn btn-outline" onclick="window.print()">Cetak / Simpan PDF</button>
+          <button class="btn btn-success" onclick="location.reload()">Ulangi Ujian</button>
+        </div>
+      </div>
+
+      <div id="reviewContainer"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI GOOGLE APPS SCRIPT WEB APP URL
+    // =========================================================================
+    const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxjD2XxzwGSKoy87vlsSsBfLaQanWT85NB99-nGR32C_mq4oA-jTxpbLCmLzZBu4tZQ/exec";
+
+    // =========================================================================
+    // DATA 30 SOAL TKA BAHASA INDONESIA SD KELAS 6 (STIMULUS 150-200 KATA)
+    // Diadaptasi dan diperpanjang dari dokumen B.Indo 2.pdf
+    // =========================================================================
+    const stimuli = {
+      s1: {
+        title: "Gotong Royong di Desa Makmur",
+        text: `<p>Hari Minggu kemarin, seluruh warga, khususnya para petani di Desa Makmur, kembali menggelar kegiatan gotong royong rutin sejak pukul enam pagi. Mereka membawa cangkul, sabit, ember, dan karung untuk membersihkan saluran irigasi desa yang sudah lama tersumbat oleh tumpukan sampah rumah tangga serta endapan lumpur tebal akibat hujan deras selama beberapa minggu terakhir. Kegiatan gotong royong ini dianggap sangat penting karena saluran irigasi tersebut menjadi satu-satunya sumber pengairan utama yang mengairi puluhan hektare sawah produktif milik warga.</p>
+        <p>Dengan lancarnya kembali aliran air dari hulu sungai menuju petak-petak sawah, para petani dapat menanam bibit padi tepat waktu sesuai jadwal musim tanam. Mereka sangat berharap hasil panen padi pada musim mendatang dapat meningkat pesat, baik dari segi kualitas bulir maupun jumlah produksinya. Jika hasil panen petani terus meningkat setiap tahun, maka pendapatan dan kesejahteraan seluruh keluarga di Desa Makmur juga akan ikut meningkat secara berkelanjutan.</p>`
+      },
+      s2: {
+        title: "Pagi Hari di Rumah Rio",
+        text: `<p>Pagi itu, sinar mentari keemasan menembus celah-celah dedaunan pohon mangga yang rindang di halaman rumah. Di dalam kamarnya yang sejuk, Rio sudah selesai memakai seragam sekolah lengkap dengan dasi merahnya. Meja belajar yang kemarin sore sempat berantakan oleh tumpukan kertas gambar, kini telah tertata rapi kembali. Buku-buku pelajaran kelas enam juga tersusun berjajar dengan rapi di rak kayu samping meja. Bolpoin, penghapus, dan pensil warna berdiri tegak di dalam sebuah wadah kayu buatan tangan ayahnya.</p>
+        <p>Sebelum keluar kamar, Rio melirik sebentar ke arah jendela. Di bawah jendela itu, tergeletak sebuah benda elektronik yang selalu menarik perhatiannya. Benda tersebut berbentuk persegi panjang, cukup tipis, dan permukaannya mengilap karena dilapisi kaca pelindung. Sebuah benda modern yang mampu menampilkan gambar bergerak sekaligus mengeluarkan suara jernih. Sambil membenarkan letak dasinya, Rio melangkah keluar menuju ruang tamu. Di sudut ruangan itu berdiri sebuah benda kuno berbahan kayu jati dengan ukiran bunga mawar yang rumit dan banyak laci. Di atasnya terpajang bingkai foto usang kakek dan neneknya. Detak jam dinding yang hampir menunjukkan pukul tujuh membuat Rio bergegas berangkat sekolah agar tidak terlambat.</p>`
+      },
+      s4: {
+        title: "Perkembangbiakan Hewan",
+        text: `<p>Cara hewan berkembang biak di alam terbagi menjadi dua kelompok besar. Pertama, perkembangbiakan secara generatif atau kawin yang melibatkan penggabungan sel kelamin jantan dan sel kelamin betina. Perkembangbiakan generatif ini menghasilkan keturunan dengan kombinasi sifat dari kedua induknya. Secara umum, perkembangbiakan generatif terbagi menjadi tiga jenis, yaitu ovipar (bertelur), vivipar (beranak), dan ovovivipar (bertelur sekaligus beranak). Setiap jenis dibedakan berdasarkan cara embrio tumbuh dan berkembang sebelum lahir menjadi individu baru. Contoh hewan ovipar adalah burung, ayam, dan buaya. Contoh hewan vivipar antara lain sapi, kucing, dan tikus. Sementara itu, contoh hewan ovovivipar adalah kadal serta ikan pari.</p>
+        <p>Kedua, perkembangbiakan secara vegetatif atau tidak kawin yang sama sekali tidak melibatkan penggabungan sel kelamin jantan maupun betina. Perkembangbiakan ini menghasilkan keturunan yang sifatnya identik dengan induknya dan umumnya dilakukan oleh hewan tingkat rendah berstruktur tubuh sederhana (invertebrata). Beberapa cara perkembangbiakan vegetatif meliputi membelah diri seperti pada amoeba dan paramecium, fragmentasi pada cacing pipih, serta bertunas seperti yang dilakukan oleh hydra di lingkungan perairan tawar.</p>`
+      },
+      s6: {
+        title: "Pentingnya Menjaga Kesehatan Tulang",
+        text: `<p>Menjaga kesehatan tulang sejak usia muda sangatlah penting bagi pertumbuhan dan kelangsungan hidup tubuh manusia. Tulang yang kuat dan sehat memiliki peran vital sebagai kerangka utama tubuh, melindungi organ-organ penting seperti otak, jantung, serta paru-paru, sekaligus mendukung setiap gerakan fisik sehari-hari mulai dari berjalan, berlari, hingga mengangkat benda. Tanpa perawatan yang tepat dan konsisten, kepadatan tulang akan berangsur-angsur menurun sehingga tulang menjadi rapuh, keropos, dan sangat mudah patah. Kondisi tersebut dikenal dalam dunia medis sebagai osteoporosis yang sering kali mengganggu aktivitas pada usia lanjut.</p>
+        <p>Untuk mencegah kerapuhan tulang sejak dini, ada beberapa kebiasaan sehat yang perlu diterapkan secara rutin. Kita dianjurkan mengonsumsi makanan dan minuman yang kaya akan kalsium serta vitamin D, seperti susu, keju, yogurt, ikan teri, dan sayuran berdaun hijau tua. Selain asupan nutrisi yang seimbang, berjemur di bawah sinar matahari pagi selama beberapa menit serta rutin melakukan olahraga ringan seperti jalan kaki atau bersepeda juga terbukti sangat efektif membantu memperkuat kepadatan tulang.</p>`
+      },
+      s8: {
+        title: "Ciri-Ciri Semangka Matang dan Manis",
+        text: `<p>Buah semangka yang segar, berair, berwarna merah cerah, dan memiliki rasa manis alami umumnya dapat dikenali melalui beberapa ciri fisik tertentu sebelum dibelah. Banyak pembeli di pasar sering keliru memilih buah karena hanya melihat ukurannya yang besar. Padahal, tanda kematangan utama justru dapat dilihat langsung pada bagian tangkainya. Tangkai semangka yang sudah kering dan berwarna kecokelatan menandakan bahwa buah tersebut telah matang sempurna di pohon serta siap dipanen. Sebaliknya, tangkai yang masih hijau segar biasanya menunjukkan buah dipetik terlalu dini.</p>
+        <p>Selain tangkai, perhatikan pula permukaan kulit luar semangka. Pada bagian bawah kulit semangka yang matang sempurna akan terdapat bercak berwarna kuning tua atau krem, bukan putih pucat. Semangka yang rasanya manis juga kerap memiliki guratan atau jaring-jaring tipis berwarna cokelat di permukaan kulitnya. Terakhir, pilihlah semangka yang berbentuk bulat proporsional dan terasa lebih berat dibandingkan ukuran fisiknya, sebab hal itu menandakan kandungan air di dalam daging buahnya sangat melimpah.</p>`
+      },
+      s9: {
+        title: "Lomba Melukis di Desa Bersinar",
+        text: `<p>Suatu hari, Pak Lurah Desa Bersinar mengumumkan bahwa minggu depan akan diadakan lomba melukis tingkat desa dengan hadiah menarik. Loli, Toni, dan Kiki mendaftar dengan penuh antusias karena mereka bertiga dikenal sebagai anak-anak yang sangat berbakat. "Aku pasti ikut! Masih ada waktu satu minggu," ujar Kiki penuh percaya diri. Namun sesampainya di rumah, baru membuat beberapa guratan cat di kanvas, Kiki teralihkan oleh kupu-kupu cantik di taman. Ia memilih mengejar kupu-kupu hingga sore hari.</p>
+        <p>Pada hari-hari berikutnya, kebiasaan menunda kembali terjadi. Hari kedua ia habiskan untuk membaca komik, sedangkan hari ketiga dan keempat berlalu begitu saja karena ia asyik bermain bola. Tanpa terasa, lomba tinggal satu hari lagi. Mendengar kabar bahwa Loli dan Toni tinggal memberi sentuhan akhir, jantung Kiki berdebar kencang. Malam itu ia melukis terburu-buru hingga cat bercampur aduk dan ia tertidur kelelahan sebelum karyanya selesai. Saat lomba, Loli meraih juara pertama dan Toni juara kedua. Kiki hanya bisa menunduk menyesal di hadapan Pak Lurah. Sejak hari itu, Kiki menyadari bahaya menunda pekerjaan dan berubah menjadi anak yang jauh lebih disiplin.</p>`
+      },
+      s12: {
+        title: "Pangeran Candra dan Cincin Berlian Palsu",
+        text: `<p>Pangeran Candra adalah putra mahkota Kerajaan Bintang Kejora yang dikenal sangat baik hati dan ramah kepada semua rakyatnya. Namun, sifat polosnya membuat ia terlampau mudah mempercayai siapa pun yang baru dikenalnya. Pengawal pribadinya yang setia, Miko, sering kali merasa khawatir akan kebiasaan tersebut. Suatu pagi, seorang pedagang asing berpakaian sutra mewah berkunjung ke istana membawa kotak beludru merah. Ia mempersembahkan sebuah cincin berlian yang tampak berkilauan kepada Pangeran Candra sebagai tanda persahabatan.</p>
+        <p>Miko segera merasakan kejanggalan dan berbisik memperingatkan bahwa hadiah cuma-cuma bisa jadi merupakan sebuah jebakan. Akan tetapi, Pangeran Candra menepis kekhawatiran itu karena terpesona oleh senyum ramah sang pedagang. Memanfaatkan kepolosan pangeran, pedagang itu meminta izin melihat ruang penyimpanan harta kerajaan. Tanpa berpikir panjang, Pangeran Candra menyetujuinya. Begitu pedagang itu pergi, kilau cincin berlian tersebut perlahan meredup dan berubah menjadi kepingan kaca biasa. Tak lama berselang, penjaga melapor bahwa sebagian harta berharga kerajaan telah lenyap. Pangeran Candra terkejut, sangat menyesal, dan berjanji akan selalu waspada terhadap orang asing.</p>`
+      },
+      s14: {
+        title: "Leo Si Raja Hutan",
+        text: `<p>Di dalam sebuah hutan tropis yang sangat rimbun, hiduplah seekor singa tua bernama Leo. Semasa muda, ia sangat terkenal sebagai raja hutan yang gagah perkasa sekaligus bijaksana. Seluruh penghuni hutan menaruh rasa hormat dan segan kepadanya karena kekuatan fisik serta keadilannya dalam menyelesaikan setiap perselisihan. Tubuh Leo dahulu begitu kekar dengan rahang dan taring yang tajam, menjadikannya pemburu yang tangguh dan pelindung setia bagi hewan-hewan lemah.</p>
+        <p>Namun, seiring berjalannya waktu, usia senja perlahan menggerogoti kekuatan Leo. Otot-ototnya tidak lagi sekuat dahulu dan napasnya kerap terasa berat setiap kali berjalan jauh. Pada suatu sore ketika ia beristirahat di bawah pohon beringin besar, seekor kelinci kecil bernama Keli menghampirinya sambil gemetar ketakutan. Keli memohon bantuan karena seekor serigala jahat mengancam hendak merampas seluruh persediaan makanan kawanan kelinci. Leo mendengarkan dengan hati pilu, tetapi keraguan membuatnya merasa tak berdaya hingga membiarkan Keli pergi dengan kecewa. Malam itu Leo merenung dan akhirnya menyadari bahwa kekuatan sejati bukan hanya terletak pada otot, melainkan juga keberanian untuk terus berjuang.</p>`
+      },
+      s15: {
+        title: "Sandi Octa Susila Sang Petani Muda",
+        text: `<p>Sandi Octa Susila adalah seorang petani muda inspiratif yang berani terjun ke dunia pertanian sejak masih duduk di semester lima perkuliahan di Institut Pertanian Bogor (IPB). Seperti kebanyakan orang tua lainnya, ayah Sandi dahulu menyarankan agar anaknya berkarier sebagai dosen atau cendekiawan setelah lulus kuliah. Namun, Sandi dengan sopan menolak saran tersebut karena ia merasa sangat sayang apabila ilmu pertanian yang dipelajarinya di bangku kuliah tidak diterapkan langsung untuk memajukan sektor pangan tanah air.</p>
+        <p>Perjalanan Sandi merintis usaha pertanian tentu tidak selalu berjalan mulus. Ia pernah mengalami kerugian besar karena ditipu oleh pihak tidak bertanggung jawab hingga ratusan juta rupiah. Kegagalan pahit itu tidak menyurutkan semangatnya, melainkan justru menempa mentalnya menjadi jauh lebih tangguh. Kini, melalui kerja keras dan pantang menyerah, Sandi berhasil mengelola sekitar delapan hektare lahan pertanian sekaligus membangun kemitraan kerja sama dengan ratusan petani lokal. Produk hasil panennya rutin dipasok ke berbagai hotel, restoran, serta katering ternama di wilayah Cianjur, Bogor, dan kota-kota sekitarnya dengan omzet mencapai ratusan juta rupiah setiap bulan.</p>`
+      },
+      s16: {
+        title: "Suasana Malam di Desa Sukamaju",
+        text: `<p>Selama beberapa malam terakhir, langit di atas Desa Sukamaju tampak sangat terang dan memesona. Ribuan bintang gemerlap menghiasi angkasa, memancarkan cahaya yang laksana lampu penerang jalan alami di pedesaan. Bulan purnama bersinar begitu lembut hingga cahayanya terasa hangat menyentuh permukaan bumi. Pada malam-malam yang cerah seperti itu, suasana kampung terasa sangat hidup. Anak-anak Desa Sukamaju tampak ceria berlarian bermain petak umpet di halaman rumah yang luas ditemani canda tawa orang tua mereka yang duduk santai di beranda.</p>
+        <p>Akan tetapi, hari berganti dan suasana malam ini berubah drastis menjadi sangat sepi. Tidak terdengar lagi celoteh riang anak-anak yang bermain di halaman maupun obrolan hangat para tetangga. Langit yang sebelumnya bersih kini tampak muram dan tertutup awan tebal berwarna kelabu. Tidak ada satu pun bintang yang berani menampakkan sinarnya. Langit kian gelap pekat, angin dingin bertiup kencang, dan tak lama kemudian air hujan pun turun dengan deras membasahi bumi Desa Sukamaju.</p>`
+      },
+      s17: {
+        title: "Tugas Kelompok dan Kejujuran Budi",
+        text: `<p>Suatu hari, wali kelas memberikan tugas kelompok untuk membuat miniatur rumah adat dari stik es krim yang harus dikumpulkan minggu depan. Budi satu kelompok dengan dua temannya, yaitu Roni dan Tono. Namun, selama waktu pengerjaan di rumah Budi, Roni dan Tono justru sibuk bermain gim di ponsel masing-masing sambil sesekali bercanda. Meskipun merasa kewalahan, Budi tetap dengan tekun dan sabar menyelesaikan seluruh bagian miniatur rumah tersebut seorang diri agar tugas kelompok mereka selesai tepat waktu.</p>
+        <p>Ketika hari pengumpulan tiba, guru bertanya bagaimana pembagian tugas di antara mereka bertiga. Budi sebenarnya bisa saja berbohong dengan mengatakan bahwa semua anggota bekerja sama dengan kompak. Namun, sebagai anak yang lurus hati, ia memilih berkata jujur menceritakan keadaan sebenarnya. Mendengar hal itu, Roni dan Tono menunduk malu. Sang guru tidak marah, melainkan menasihati keduanya agar meneladani kejujuran Budi. Roni dan Tono akhirnya meminta maaf dengan tulus. Sejak peristiwa itu, mereka berubah menjadi jauh lebih bertanggung jawab serta selalu bekerja sama dengan baik dalam setiap tugas kelompok.</p>`
+      },
+      s20: {
+        title: "Rantai Sepeda Adit",
+        text: `<p>Pada siang hari sepulang sekolah, cuaca terasa cukup terik saat Adit mengayuh sepedanya melewati jalan raya yang agak ramai. Tiba-tiba terdengar bunyi berderak keras dari bagian roda belakang, dan ternyata rantai sepeda Adit terlepas dari geriginya. Ia segera berhenti dan menuntun sepedanya ke tepi jalan yang aman agar tidak mengganggu kelancaran kendaraan lain yang melintas. Dengan sabar, Adit mencoba memperbaiki rantai tersebut menggunakan ranting kayu kecil supaya tangannya tidak terlalu kotor terkena oli hitam.</p>
+        <p>Namun, sudah hampir lima belas menit dan beberapa kali dicoba dengan berbagai cara, rantai sepeda Adit tetap belum bisa terpasang kembali dengan benar. Bahkan, salah satu bagian rantainya tampak sedikit bengkok sehingga semakin sulit dimasukkan ke dalam gigi roda. Hari sudah semakin siang dan perutnya mulai terasa lapar. Akhirnya, Adit pun ......... dan memilih menuntun sepedanya menuju bengkel terdekat di ujung jalan agar segera diperbaiki oleh montir yang lebih ahli.</p>`
+      },
+      s21: {
+        title: "Cara Membuat Telur Asin Buatan Bu Tina",
+        text: `<p>Akhir pekan ini Bu Tina berencana membuat telur asin sendiri di rumah untuk persediaan lauk keluarga. Pertama-tama, ia menyiapkan seluruh alat dan bahan yang dibutuhkan, yakni 12 butir telur bebek segar, satu liter air bersih, 500 gram garam dapur, serta satu buah toples plastik besar yang dapat ditutup rapat. Pemilihan telur bebek dilakukan karena cangkangnya lebih tebal dan kuning telurnya lebih berminyak sehingga sangat cocok untuk dijadikan telur asin.</p>
+        <p>Setelah seluruh alat dan bahan tersedia, Bu Tina merendam telur-telur tersebut di dalam air biasa selama 2 menit. Saat proses perendaman awal ini, terlihat ada satu butir telur yang mengapung ke permukaan. Bu Tina segera membuangnya karena telur yang mengapung menandakan kondisinya sudah tidak bagus atau busuk. Telur yang tenggelam kemudian dibersihkan secara perlahan agar tidak retak, lalu dilap hingga kering. Langkah berikutnya, Bu Tina melarutkan garam ke dalam air di dalam toples hingga benar-benar larut, memasukkan telur satu per satu sampai terendam seluruhnya, dan mendiamkannya selama 10 sampai 12 hari. Setelah proses selesai, telur direbus hingga matang.</p>`
+      },
+      s24: {
+        title: "Lomba Mendongeng Kirana",
+        text: `<p>Bulan ini Kirana terpilih mewakili sekolahnya untuk mengikuti lomba mendongeng tingkat kabupaten. Ia memilih cerita fabel berjudul Kelinci dan Serigala yang sarat akan pesan moral. Malam demi malam setelah menyelesaikan pekerjaan rumah, Kirana tekun berlatih di depan cermin kamarnya. Ia mengulang setiap intonasi suara, jeda napas, serta mimik wajah agar terdengar hidup. Suara seraknya perlahan berubah merdu dan gerak tangannya yang semula kaku menjadi luwes menirukan gerakan berbagai hewan. Neneknya, satu-satunya penonton setia di rumah, selalu tersenyum hangat sambil berkata, "Ceritamu sudah hidup, Kirana."</p>
+        <p>Ketika hari perlombaan tiba, jantung Kirana berdebar kencang bagaikan genderang perang. Panggung yang terasa sangat luas dan sorotan lampu yang menyilaukan sempat membuatnya gugup. Namun, ia teringat dukungan neneknya dan tetap tampil penuh percaya diri. Matanya menatap seluruh penonton, dan ia melihat banyak wajah yang terpukau serta tersenyum. Saat panitia mengumumkan nama Kirana sebagai juara pertama, senyum bahagia merekah di wajahnya sambil menggenggam piala indah.</p>`
+      },
+      s26: {
+        title: "Infografis: Jalan Kaki, Yuk!",
+        text: `<p>Jalan kaki merupakan salah satu jenis olahraga ringan (low impact) yang sangat aman dan mudah dilakukan oleh siapa saja, baik kalangan tua maupun muda. Agar aktivitas jalan kaki memberikan manfaat kesehatan yang maksimal, kita perlu memahami beberapa aturan penting. Pertama, dalam hal membakar kalori: berjalan kaki sebanyak 10 ribu langkah setara dengan membakar sekitar 300 hingga 500 kalori. Apabila ingin memperbesar pembakaran kalori, kita dapat meningkatkan kecepatan berjalan atau memilih medan yang sedikit menanjak.</p>
+        <p>Kedua, bagi pemula atau orang yang rentan mengalami nyeri lutut, mulailah latihan jalan kaki selama 30 menit terlebih dahulu, kemudian tambahkan durasinya secara bertahap. Sebaiknya hindari jalanan yang terlalu menanjak, menurun tajam, atau memiliki banyak anak tangga karena dapat memicu nyeri pada sendi lutut. Ketiga, perhatikan pemilihan alas kaki: gunakan sepatu olahraga yang memiliki bantalan alas empuk untuk menyerap benturan dan ruang depan yang cukup lega agar ibu jari kaki tidak terimpit. Hindari penggunaan sandal jepit karena desainnya tidak mampu menunjang kaki dengan baik.</p>`
+      },
+      s28: {
+        title: "Panen Raya Pak Slamet",
+        text: `<p>Pagi itu Pak Slamet mengusap keringat hangat di dahinya sambil matanya menatap penuh bangga ke arah hamparan sawah luas yang membentang di hadapannya. Bulir-bulir padi di sawah tersebut sudah tampak menguning keemasan dan merunduk, menandakan bahwa masa panen raya telah tiba. Dahulu, Pak Slamet sempat merantau ke kota besar untuk mencoba peruntungan bekerja sebagai buruh pabrik. Namun, di tengah bisingnya kota dan padatnya gedung bertingkat, hati serta pikirannya selalu rindu pada suasana desa. Pemandangan air irigasi yang mengalir jernih dan hamparan sawah yang hijau tidak pernah ia temukan di kota sehingga ia memutuskan pulang kampung.</p>
+        <p>Bagi Pak Slamet, menjadi seorang petani bukanlah sekadar pekerjaan untuk mencari nafkah, melainkan sebuah panggilan jiwa yang mulia. Setiap bulir padi yang ia tanam menyimpan harapan, dan setiap tetes keringatnya adalah wujud doa. Ia percaya bahwa tanah yang dirawat dengan penuh ketulusan akan selalu memberikan hasil terbaik. Pagi itu bersama warga desa lainnya, ia turun ke sawah bergotong royong memanen padi dengan hati yang dipenuhi rasa syukur.</p>`
+      },
+      s30: {
+        title: "Hutan Mangrove bagi Lingkungan Hidup",
+        text: `<p>Hutan mangrove merupakan sekumpulan pepohonan khas yang tumbuh subur di area sekitar garis pantai dan sangat dipengaruhi oleh siklus pasang surutnya air laut. Hutan yang dalam kehidupan sehari-hari juga dikenal dengan sebutan hutan bakau ini membentuk sebuah ekosistem pesisir yang unik. Keberadaan hutan mangrove memiliki peran serta fungsi yang sangat besar bagi keseimbangan lingkungan hidup kita, khususnya bagi wilayah pesisir dan daratan di sekitarnya.</p>
+        <p>Setidaknya terdapat tiga fungsi utama hutan mangrove bagi alam. Pertama, akar-akarnya yang kuat dan rapat mampu menahan arus serta gelombang air laut sehingga tanah di garis pantai tidak mudah terkikis atau mengalami abrasi. Kedua, sebagaimana fungsi tumbuhan hijau lainnya, hutan mangrove berperan penting sebagai penyerap gas karbon dioksida (CO2) di udara sekaligus penghasil oksigen (O2) yang bersih bagi pernapasan makhluk hidup. Ketiga, lingkungan di antara akar mangrove berfungsi sebagai tempat berlindung, bertelur, dan mencari makan bagi berbagai biota laut berukuran kecil seperti ikan-ikan kecil, udang, serta kepiting sebelum mereka tumbuh dewasa menuju laut lepas.</p>`
+      }
+    };
+
+    const questions = [
+      // Soal 1 - PG
+      {
+        id: 1, type: "pg", stimulus: "s1",
+        text: "Manakah yang termasuk kosakata khusus bidang pertanian pada teks tersebut?",
+        options: ["sawah dan kesejahteraan", "petani dan sampah", "saluran dan panen", "irigasi dan panen"],
+        answer: 3,
+        explanation: "Kosakata khusus bidang pertanian yang terdapat dalam teks adalah <b>irigasi</b> (pengaturan pengairan sawah) dan <b>panen</b> (pemungutan hasil sawah)."
+      },
+      // Soal 2 - PG
+      {
+        id: 2, type: "pg", stimulus: "s2",
+        text: "Berdasarkan cerita tersebut, objek apa yang terletak di bawah jendela?",
+        options: ["lemari kayu", "meja belajar", "televisi", "radio"],
+        answer: 2,
+        explanation: "Ciri benda di bawah jendela adalah berbentuk persegi panjang, tipis, dilapisi kaca, serta mampu menampilkan gambar bergerak dan suara. Benda tersebut adalah <b>televisi</b>."
+      },
+      // Soal 3 - PG
+      {
+        id: 3, type: "pg", stimulus: "s2",
+        text: "Di mana letak meja belajar berdasarkan cerita tersebut?",
+        options: ["kamar Rio", "ruang tamu", "bawah jendela", "sudut ruangan"],
+        answer: 0,
+        explanation: "Pada paragraf pertama dijelaskan bahwa di dalam <b>kamar Rio</b> terdapat meja belajar yang kini tertata rapi."
+      },
+      // Soal 4 - PG
+      {
+        id: 4, type: "pg", stimulus: "s4",
+        text: "Bagan urutan informasi manakah yang paling sesuai untuk menggambarkan teks 'Perkembangbiakan Hewan'?",
+        options: [
+          "Cara berkembang biak → Vegetatif → Contoh vegetatif → Generatif → Contoh generatif",
+          "Cara berkembang biak → Generatif → Vegetatif → Contoh generatif → Contoh vegetatif",
+          "Cara berkembang biak → Generatif → Contoh generatif → Vegetatif → Contoh vegetatif",
+          "Generatif → Contoh generatif → Cara berkembang biak → Vegetatif → Contoh vegetatif"
+        ],
+        answer: 2,
+        explanation: "Urutan teks dimulai dari pengantar <b>cara hewan berkembang biak</b>, kemudian membahas <b>generatif beserta contohnya</b>, lalu diakhiri <b>vegetatif beserta contohnya</b> (pilihan C)."
+      },
+      // Soal 5 - MCMA
+      {
+        id: 5, type: "mcma", stimulus: "s4",
+        text: "Apa saja contoh hewan yang berkembang biak secara vegetatif berdasarkan informasi tersebut?",
+        options: ["cacing pipih", "ular boa", "paramecium", "ikan pari"],
+        answer: [0, 2],
+        explanation: "Dalam teks disebutkan bahwa hewan yang berkembang biak secara vegetatif antara lain amoeba, <b>paramecium</b>, <b>cacing pipih</b>, dan hydra."
+      },
+      // Soal 6 - PG
+      {
+        id: 6, type: "pg", stimulus: "s6",
+        text: "Apa ide pokok paragraf pertama teks 'Pentingnya Menjaga Kesehatan Tulang'?",
+        options: [
+          "pentingnya menjaga kesehatan tulang",
+          "cara menjaga kesehatan tulang",
+          "akibat tulang yang tidak terawat",
+          "fungsi tulang yang kuat"
+        ],
+        answer: 0,
+        explanation: "Ide pokok paragraf pertama terletak di kalimat utama, yaitu mengenai <b>pentingnya menjaga kesehatan tulang</b> sejak usia muda."
+      },
+      // Soal 7 - Kategori
+      {
+        id: 7, type: "kategori", stimulus: "s6",
+        labels: ["Benar", "Salah"],
+        text: "Tentukan Benar atau Salah untuk setiap pernyataan berikut berdasarkan teks!",
+        statements: [
+          "Tulang kita akan keropos dan mudah patah jika kekurangan kalsium dan perawatan.",
+          "Apabila tulang kita sehat, organ penting terlindungi dan tubuh mudah digerakkan.",
+          "Kita perlu mengonsumsi karbohidrat dan vitamin D untuk menjaga kesehatan tulang."
+        ],
+        answer: [0, 0, 1],
+        explanation: "Pernyataan 1 <b>Benar</b>, Pernyataan 2 <b>Benar</b>, dan Pernyataan 3 <b>Salah</b> karena nutrisi yang disebutkan adalah <i>kalsium</i> dan vitamin D, bukan karbohidrat."
+      },
+      // Soal 8 - MCMA
+      {
+        id: 8, type: "mcma", stimulus: "s8",
+        text: "Apa gagasan pendukung yang terdapat dalam teks 'Ciri-Ciri Semangka Matang dan Manis'?",
+        options: [
+          "jaring-jaring cokelat di kulit semangka",
+          "ciri umum semangka manis dan merah",
+          "tangkai kering kecokelatan menandakan siap panen",
+          "warna daun pohon semangka yang rindang"
+        ],
+        answer: [0, 2],
+        explanation: "Gagasan pendukung yang menjelaskan ciri semangka matang/manis adalah adanya <b>jaring-jaring cokelat di kulit</b> dan <b>tangkai kering kecokelatan</b>."
+      },
+      // Soal 9 - PG
+      {
+        id: 9, type: "pg", stimulus: "s9",
+        text: "Siapakah tokoh utama pada cerita 'Lomba Melukis di Desa Bersinar'?",
+        options: ["Pak Lurah", "Loli", "Kiki", "Toni"],
+        answer: 2,
+        explanation: "<b>Kiki</b> merupakan tokoh utama karena hampir seluruh alur cerita dan konflik berpusat pada tindakan serta perubahan sikap Kiki."
+      },
+      // Soal 10 - PG
+      {
+        id: 10, type: "pg", stimulus: "s9",
+        text: "Bagaimana perubahan karakter pada tokoh Kiki dari awal hingga akhir cerita?",
+        options: [
+          "Kiki yang pemalas menjadi lebih rajin dan semangat.",
+          "Kiki yang suka menunda-nunda pekerjaan menjadi lebih disiplin.",
+          "Kiki yang suka bermain menjadi lebih semangat dan mau bekerja keras.",
+          "Kiki yang suka menunda-nunda pekerjaan menjadi lebih teliti dan antusias."
+        ],
+        answer: 1,
+        explanation: "Di akhir cerita, Kiki menyadari kesalahannya dan berubah dari anak yang <b>suka menunda-nunda pekerjaan menjadi lebih disiplin</b>."
+      },
+      // Soal 11 - PG
+      {
+        id: 11, type: "pg", stimulus: "s9",
+        text: "Apa simpulan yang paling tepat dari cerita tersebut?",
+        options: [
+          "Kiki lebih suka bermain sehingga sering melupakan lukisannya yang belum selesai.",
+          "Kiki kalah saat mengikuti lomba lukis karena lukisannya belum selesai dan tidak rapi.",
+          "Meskipun berbakat, Kiki tidak semangat melukis sehingga gagal menjadi juara.",
+          "Menunda-nunda pekerjaan menyebabkan Kiki kalah dalam lomba melukis."
+        ],
+        answer: 3,
+        explanation: "Simpulan utama yang mencakup sebab dan akibat dalam cerita adalah <b>menunda-nunda pekerjaan menyebabkan Kiki kalah dalam lomba melukis</b>."
+      },
+      // Soal 12 - PG
+      {
+        id: 12, type: "pg", stimulus: "s12",
+        text: "Apa amanat yang terkandung dalam cerita 'Pangeran Candra dan Cincin Berlian Palsu'?",
+        options: [
+          "Sebaiknya kita selalu mengikuti apa yang menjadi kata hati kita.",
+          "Sebaiknya kita tidak mudah tergoda oleh berbagai macam perhiasan.",
+          "Sebaiknya kita tidak mudah percaya kepada orang yang belum kita kenal.",
+          "Kita harus selalu berhati-hati dalam bertindak agar tidak merugikan orang lain."
+        ],
+        answer: 2,
+        explanation: "Pesan moral cerita ini adalah agar kita <b>tidak mudah percaya kepada orang yang belum kita kenal</b> meskipun bersikap ramah."
+      },
+      // Soal 13 - Kategori
+      {
+        id: 13, type: "kategori", stimulus: "s12",
+        labels: ["Sesuai", "Tidak Sesuai"],
+        text: "Tentukan Sesuai atau Tidak Sesuai contoh peristiwa sehari-hari berikut dengan kejadian yang dialami Pangeran Candra!",
+        statements: [
+          "Joni ditipu jutaan rupiah setelah mengikuti permintaan penelepon asing dengan dalih hadiah undian.",
+          "Pak Bondan termakan rayuan penjual cat palsu yang menawarkan harga murah dengan alasan sisa proyek.",
+          "Bu Bekti kehilangan dompet berisi uang jutaan rupiah ketika berbelanja di pasar yang ramai."
+        ],
+        answer: [0, 0, 1],
+        explanation: "Joni dan Pak Bondan <b>Sesuai</b> karena sama-sama menjadi korban penipuan akibat mudah percaya pada orang asing. Bu Bekti <b>Tidak Sesuai</b> karena kehilangan dompet (kecopetan/tercecer), bukan ditipu."
+      },
+      // Soal 14 - PG
+      {
+        id: 14, type: "pg", stimulus: "s14",
+        text: "Apa perubahan yang terjadi pada diri Leo berdasarkan isi cerita 'Leo Si Raja Hutan'?",
+        options: [
+          "Leo muda yang penakut menjadi raja hutan yang bijaksana.",
+          "Leo yang dulunya tangguh kini menjadi singa tua yang tidak berdaya.",
+          "Leo yang dulu badannya kekar kini menjadi singa tua yang penakut.",
+          "Leo yang suka membantu dan pemberani kini menjadi penakut."
+        ],
+        answer: 1,
+        explanation: "Dahulu Leo sangat tangguh dan kekar, tetapi di usia senjanya <b>Leo menjadi singa tua yang tidak berdaya</b>."
+      },
+      // Soal 15 - MCMA
+      {
+        id: 15, type: "mcma", stimulus: "s15",
+        text: "Apa nilai-nilai keteladanan yang terkandung dalam kisah 'Sandi Octa Susila Sang Petani Muda'?",
+        options: ["pantang menyerah", "rela berkorban", "kerja sama", "mudah putus asa"],
+        answer: [0, 2],
+        explanation: "Sandi menunjukkan sikap <b>pantang menyerah</b> setelah pernah ditipu dan menjalin <b>kerja sama</b> dengan ratusan petani lokal."
+      },
+      // Soal 16 - MCMA
+      {
+        id: 16, type: "mcma", stimulus: "s16",
+        text: "Manakah perubahan latar yang sesuai pada teks 'Suasana Malam di Desa Sukamaju'?",
+        options: [
+          "langit gelap lalu turun hujan",
+          "malam cerah menjadi kelabu",
+          "suasana ramai menjadi sepi",
+          "siang hari yang terik menjadi senja"
+        ],
+        answer: [1, 2],
+        explanation: "Perubahan latar yang terjadi adalah dari <b>malam cerah menjadi kelabu</b> serta <b>suasana ramai (anak-anak bermain) menjadi sepi</b>."
+      },
+      // Soal 17 - PG
+      {
+        id: 17, type: "pg", stimulus: "s17",
+        text: "Bagaimana sikap Roni dan Tono di akhir cerita 'Tugas Kelompok dan Kejujuran Budi'?",
+        options: [
+          "sibuk bermain game dan tidak mau bekerja sama dengan teman",
+          "lebih bertanggung jawab dan selalu bekerja sama dengan baik",
+          "meminta maaf dan tidak mengulangi perbuatan buruknya",
+          "menjadi lega dan mau mengerjakan tugas secara mandiri"
+        ],
+        answer: 1,
+        explanation: "Kalimat terakhir paragraf kedua menyatakan bahwa sejak saat itu Roni dan Tono berubah menjadi <b>lebih bertanggung jawab dan selalu bekerja sama dengan baik</b>."
+      },
+      // Soal 18 - PG
+      {
+        id: 18, type: "pg", stimulus: "s17",
+        text: "Apa makna ungkapan 'lurus hati' pada teks tersebut?",
+        options: ["jujur", "berani", "ramah", "disiplin"],
+        answer: 0,
+        explanation: "Ungkapan <b>lurus hati</b> memiliki arti <b>jujur</b> dan berkata apa adanya sesuai kenyataan."
+      },
+      // Soal 19 - MCMA
+      {
+        id: 19, type: "mcma", stimulus: "s17",
+        text: "Peristiwa sehari-hari apakah yang sesuai dengan penerapan nilai kejujuran dalam teks tersebut?",
+        options: [
+          "Diah menemukan uang di sekolah dan melaporkannya kepada guru.",
+          "Niko mengerjakan tugas ulangan Bahasa Indonesia tanpa menyontek.",
+          "Susi selalu membantu pekerjaan orang tuanya sepulang sekolah.",
+          "Rama berbohong agar tidak dimarahi karena terlambat masuk kelas."
+        ],
+        answer: [0, 1],
+        explanation: "Melaporkan uang temuan kepada guru (Diah) dan mengerjakan ulangan tanpa menyontek (Niko) merupakan contoh penerapan nilai <b>kejujuran</b>."
+      },
+      // Soal 20 - PG
+      {
+        id: 20, type: "pg", stimulus: "s20",
+        text: "Apa ungkapan yang tepat untuk melengkapi bagian rumpang pada paragraf kedua teks tersebut?",
+        options: ["angkat topi", "angkat kaki", "angkat koper", "angkat tangan"],
+        answer: 3,
+        explanation: "Ungkapan <b>angkat tangan</b> bermakna menyerah karena sudah tidak mampu menyelesaikan masalah sendiri."
+      },
+      // Soal 21 - PG
+      {
+        id: 21, type: "pg", stimulus: "s21",
+        text: "Urutan bagan manakah yang paling sesuai untuk menggambarkan cara membuat telur asin berdasarkan teks?",
+        options: [
+          "Siapkan bahan → Rendam telur 10 menit → Bersihkan → Buat larutan garam → Rendam 10–12 hari → Rebus",
+          "Siapkan bahan → Bersihkan → Rendam telur 5 menit → Buat larutan garam → Rendam 10–12 hari → Rebus",
+          "Siapkan bahan → Rendam telur 2 menit → Bersihkan → Buat larutan garam → Rendam 10–12 hari → Rebus",
+          "Siapkan bahan → Rendam telur 2 menit → Buat larutan garam → Bersihkan → Rendam 20–25 hari → Rebus"
+        ],
+        answer: 2,
+        explanation: "Urutan yang tepat sesuai teks adalah: siapkan bahan → <b>rendam 2 menit</b> → bersihkan → buat larutan garam → <b>rendam 10–12 hari</b> → rebus hingga matang."
+      },
+      // Soal 22 - PG
+      {
+        id: 22, type: "pg", stimulus: "s21",
+        text: "Mengapa telur yang mengapung saat direndam harus dibuang?",
+        options: [
+          "tidak banyak mengandung gizi",
+          "tidak bagus untuk dibuat telur asin",
+          "menghasilkan warna yang tidak menarik",
+          "menghasilkan rasa yang kurang enak"
+        ],
+        answer: 1,
+        explanation: "Telur yang mengapung menandakan kondisi telur sudah busuk sehingga <b>tidak bagus untuk dibuat telur asin</b>."
+      },
+      // Soal 23 - Kategori
+      {
+        id: 23, type: "kategori", stimulus: "s21",
+        labels: ["Sesuai", "Tidak Sesuai"],
+        text: "Tentukan Sesuai atau Tidak Sesuai untuk setiap pernyataan berikut berdasarkan teks!",
+        statements: [
+          "Salah satu bahan yang digunakan untuk membuat telur asin adalah garam.",
+          "Gula diperlukan dalam pembuatan telur asin.",
+          "Telur asin direbus selama 2 jam."
+        ],
+        answer: [0, 1, 1],
+        explanation: "Garam memang digunakan (<b>Sesuai</b>). Gula tidak diperlukan (<b>Tidak Sesuai</b>). Teks tidak menyebutkan perebusan selama 2 jam (<b>Tidak Sesuai</b>)."
+      },
+      // Soal 24 - MCMA
+      {
+        id: 24, type: "mcma", stimulus: "s24",
+        text: "Manakah yang termasuk kosakata umum pada teks 'Lomba Mendongeng Kirana'?",
+        options: ["hewan", "menatap", "melihat", "kelinci"],
+        answer: [0, 2],
+        explanation: "<b>Hewan</b> (umum dari kelinci/serigala) dan <b>melihat</b> (umum dari menatap) termasuk kosakata umum."
+      },
+      // Soal 25 - Kategori
+      {
+        id: 25, type: "kategori", stimulus: "s24",
+        labels: ["Setuju", "Tidak Setuju"],
+        text: "Tentukan Setuju atau Tidak Setuju terhadap pendapat tiga murid berikut dalam meneladani keberhasilan Kirana!",
+        statements: [
+          "Dina karena akan latihan sungguh-sungguh sehari sebelum lomba agar menang.",
+          "Tari karena akan bersemangat latihan ketika hadiahnya besar.",
+          "Nani karena akan berlatih dengan sungguh-sungguh secara rutin agar berhasil."
+        ],
+        answer: [1, 1, 0],
+        explanation: "Hanya pendapat <b>Nani</b> yang tepat (<b>Setuju</b>) karena Kirana berlatih sungguh-sungguh malam demi malam, bukan hanya sehari sebelumnya atau karena hadiah."
+      },
+      // Soal 26 - PG
+      {
+        id: 26, type: "pg", stimulus: "s26",
+        text: "Manakah ikhtisar yang paling sesuai dengan isi infografis 'Jalan Kaki, Yuk!'?",
+        options: [
+          "Cara jalan kaki agar lebih menyehatkan adalah berjalan ribuan langkah agar dapat membakar kalori, menghindari jalan menanjak/menurun atau banyak tangga agar terhindar nyeri lutut, dan memilih alas kaki tepat serta menghindari sandal jepit.",
+          "Cara jalan kaki agar lebih menyehatkan adalah jalan kaki minimal 10 ribu langkah, pilih alas kaki yang tepat, dan hindari sandal jepit.",
+          "Cara jalan kaki agar lebih menyehatkan adalah berjalan cepat, memilih jalan menanjak dan menurun agar terhindar nyeri lutut, dan menghindari sandal jepit.",
+          "Cara jalan kaki agar lebih menyehatkan adalah berjalan ribuan langkah, menghindari jalan menanjak, dan jangan memilih sepatu yang memiliki bantalan alas."
+        ],
+        answer: 0,
+        explanation: "Pilihan <b>A</b> merangkum ketiga poin utama infografis secara lengkap dan akurat (bakar kalori, nyeri lutut, dan alas kaki)."
+      },
+      // Soal 27 - MCMA
+      {
+        id: 27, type: "mcma", stimulus: "s26",
+        text: "Manakah pernyataan yang tepat sesuai dengan isi infografis tersebut?",
+        options: [
+          "Jalan kaki secara tepat dapat membakar kalori.",
+          "Jalan kaki menggunakan sepatu yang tepat dan nyaman.",
+          "Jalan kaki dapat meredakan nyeri otot.",
+          "Sandal jepit sangat dianjurkan saat berolahraga jalan kaki."
+        ],
+        answer: [0, 1],
+        explanation: "Pernyataan yang sesuai adalah jalan kaki dapat <b>membakar kalori</b> dan dianjurkan memakai <b>sepatu yang tepat dan nyaman</b>."
+      },
+      // Soal 28 - PG
+      {
+        id: 28, type: "pg", stimulus: "s28",
+        text: "Apakah objek tempat utama yang diceritakan pada teks 'Panen Raya Pak Slamet'?",
+        options: ["kota", "pabrik", "irigasi", "sawah"],
+        answer: 3,
+        explanation: "Objek tempat utama yang menjadi latar peristiwa panen raya dalam cerita adalah <b>sawah</b>."
+      },
+      // Soal 29 - Kategori
+      {
+        id: 29, type: "kategori", stimulus: "s28",
+        labels: ["Setuju", "Tidak Setuju"],
+        text: "Tentukan Setuju atau Tidak Setuju terhadap pendapat murid berikut untuk menggambarkan perasaan bangga pada petani!",
+        statements: [
+          "Alex karena mengakui kehebatan petani yang bekerja keras agar panen berhasil.",
+          "Beni karena tidak semua orang mau tinggal di desa yang minim fasilitas.",
+          "Tio karena menunjukkan rasa hormat kepada petani yang selalu bersyukur ketika panen."
+        ],
+        answer: [0, 1, 0],
+        explanation: "Pendapat <b>Alex</b> dan <b>Tio</b> tepat (<b>Setuju</b>) karena menggambarkan rasa kagum/bangga terhadap kerja keras dan rasa syukur petani."
+      },
+      // Soal 30 - PG
+      {
+        id: 30, type: "pg", stimulus: "s30",
+        text: "Mengapa hutan mangrove memiliki fungsi yang sangat besar bagi lingkungan hidup?",
+        options: [
+          "mampu untuk menahan air laut agar tidak mengikis tanah di garis pantai",
+          "sebagai tempat hidup ikan-ikan besar di dalam dasar laut",
+          "penyerap gas karbonmonoksida (CO) dan oksigen (O2)",
+          "memecah ombak agar tidak terjadi pasang air laut"
+        ],
+        answer: 0,
+        explanation: "Sesuai teks, salah satu fungsi utama mangrove adalah <b>mampu menahan air laut agar tidak mengikis tanah di garis pantai</b> (mencegah abrasi)."
+      }
+    ];
+
+    // =========================================================================
+    // STATE APLIKASI
+    // =========================================================================
+    let student = { nama: "", tglLahir: "", sekolah: "" };
+    let currentIdx = 0;
+    let answers = Array(questions.length).fill(null);
+    let doubts = Array(questions.length).fill(false);
+    let totalSeconds = 60 * 60; // 60 menit
+    let timerInterval = null;
+    let reviewData = [];
+
+    // Init Kategori arrays
+    questions.forEach((q, i) => {
+      if (q.type === "mcma") answers[i] = [];
+      if (q.type === "kategori") answers[i] = Array(q.statements.length).fill(null);
+    });
+
+    // DOM Elements
+    const loginSection = document.getElementById("loginSection");
+    const examSection = document.getElementById("examSection");
+    const resultSection = document.getElementById("resultSection");
+    const timerBox = document.getElementById("timerBox");
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    // Login Handler
+    document.getElementById("loginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      student.nama = document.getElementById("nama").value.trim();
+      student.tglLahir = document.getElementById("tglLahir").value;
+      student.sekolah = document.getElementById("sekolah").value.trim();
+
+      document.getElementById("studentStrip").innerHTML = `
+        <span>Nama: <strong>${escapeHtml(student.nama)}</strong></span>
+        <span>•</span>
+        <span>Tanggal Lahir: <strong>${formatDate(student.tglLahir)}</strong></span>
+        <span>•</span>
+        <span>Asal Sekolah: <strong>${escapeHtml(student.sekolah)}</strong></span>
+      `;
+
+      loginSection.classList.add("hidden");
+      examSection.classList.remove("hidden");
+      timerBox.classList.remove("hidden");
+
+      renderNumGrid();
+      renderQuestion(0);
+      startTimer();
+    });
+
+    function startTimer() {
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        totalSeconds--;
+        updateTimerDisplay();
+        if (totalSeconds <= 300) timerBox.classList.add("urgent");
+        if (totalSeconds <= 0) {
+          clearInterval(timerInterval);
+          alert("Waktu ujian telah habis! Jawaban Anda akan dievaluasi secara otomatis.");
+          finishExam();
+        }
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const m = Math.floor(totalSeconds / 60);
+      const s = totalSeconds % 60;
+      timerDisplay.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    function renderNumGrid() {
+      const grid = document.getElementById("numGrid");
+      grid.innerHTML = "";
+      questions.forEach((q, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "num-btn";
+        btn.textContent = q.id;
+        if (idx === currentIdx) btn.classList.add("active");
+        if (doubts[idx]) btn.classList.add("doubt");
+        else if (isAnswered(idx)) btn.classList.add("answered");
+        btn.addEventListener("click", () => renderQuestion(idx));
+        grid.appendChild(btn);
+      });
+    }
+
+    function isAnswered(idx) {
+      const q = questions[idx];
+      const a = answers[idx];
+      if (q.type === "pg") return a !== null;
+      if (q.type === "mcma") return Array.isArray(a) && a.length > 0;
+      if (q.type === "kategori") return Array.isArray(a) && a.some(v => v !== null);
+      return false;
+    }
+
+    function renderQuestion(idx) {
+      currentIdx = idx;
+      const q = questions[idx];
+
+      document.getElementById("qNumber").textContent = `Soal No. ${q.id} / ${questions.length}`;
+      const badge = document.getElementById("qBadge");
+      const hint = document.getElementById("qHint");
+
+      if (q.type === "pg") {
+        badge.textContent = "Pilihan Ganda";
+        badge.className = "q-badge badge-pg";
+        hint.classList.add("hidden");
+      } else if (q.type === "mcma") {
+        badge.textContent = "PG Kompleks MCMA";
+        badge.className = "q-badge badge-mcma";
+        hint.textContent = "Pilih lebih dari satu jawaban yang benar.";
+        hint.classList.remove("hidden");
+      } else {
+        badge.textContent = "PG Kompleks Kategori";
+        badge.className = "q-badge badge-kategori";
+        hint.textContent = `Tentukan ${q.labels[0]} atau ${q.labels[1]} untuk setiap pernyataan.`;
+        hint.classList.remove("hidden");
+      }
+
+      // Stimulus
+      const stimBox = document.getElementById("stimulusContainer");
+      if (q.stimulus && stimuli[q.stimulus]) {
+        const s = stimuli[q.stimulus];
+        stimBox.innerHTML = `<div class="stimulus-title">${s.title}</div>${s.text}`;
+        stimBox.classList.remove("hidden");
+      } else {
+        stimBox.classList.add("hidden");
+      }
+
+      // Pertanyaan
+      document.getElementById("qText").textContent = q.text;
+
+      // Opsi
+      const container = document.getElementById("optionsContainer");
+      container.innerHTML = "";
+      const letters = ["A", "B", "C", "D", "E"];
+
+      if (q.type === "pg") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        q.options.forEach((opt, i) => {
+          const checked = answers[idx] === i;
+          const label = document.createElement("label");
+          label.className = `option-item ${checked ? "selected" : ""}`;
+          label.innerHTML = `
+            <input type="radio" name="q_${idx}" value="${i}" ${checked ? "checked" : ""} />
+            <span class="opt-letter">${letters[i]}.</span>
+            <span>${opt}</span>
+          `;
+          label.querySelector("input").addEventListener("change", () => {
+            answers[idx] = i;
+            renderQuestion(idx);
+          });
+          list.appendChild(label);
+        });
+        container.appendChild(list);
+      } else if (q.type === "mcma") {
+        const list = document.createElement("div");
+        list.className = "options-list";
+        q.options.forEach((opt, i) => {
+          const checked = answers[idx].includes(i);
+          const label = document.createElement("label");
+          label.className = `option-item ${checked ? "selected" : ""}`;
+          label.innerHTML = `
+            <input type="checkbox" value="${i}" ${checked ? "checked" : ""} />
+            <span>${opt}</span>
+          `;
+          label.querySelector("input").addEventListener("change", (e) => {
+            if (e.target.checked) {
+              if (!answers[idx].includes(i)) answers[idx].push(i);
+            } else {
+              answers[idx] = answers[idx].filter(v => v !== i);
+            }
+            answers[idx].sort((a, b) => a - b);
+            renderQuestion(idx);
+          });
+          list.appendChild(label);
+        });
+        container.appendChild(list);
+      } else if (q.type === "kategori") {
+        const table = document.createElement("table");
+        table.className = "kat-table";
+        table.innerHTML = `
+          <thead>
+            <tr>
+              <th>Pernyataan</th>
+              <th>${q.labels[0]}</th>
+              <th>${q.labels[1]}</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        `;
+        const tbody = table.querySelector("tbody");
+        q.statements.forEach((stmt, si) => {
+          const tr = document.createElement("tr");
+          const curVal = answers[idx][si];
+          tr.innerHTML = `
+            <td>${stmt}</td>
+            <td class="center"><input type="radio" name="kat_${idx}_${si}" value="0" ${curVal === 0 ? "checked" : ""} /></td>
+            <td class="center"><input type="radio" name="kat_${idx}_${si}" value="1" ${curVal === 1 ? "checked" : ""} /></td>
+          `;
+          tr.querySelectorAll("input").forEach(inp => {
+            inp.addEventListener("change", (e) => {
+              answers[idx][si] = parseInt(e.target.value, 10);
+              renderNumGrid();
+            });
+          });
+          tbody.appendChild(tr);
+        });
+        container.appendChild(table);
+      }
+
+      document.getElementById("btnPrev").disabled = idx === 0;
+      document.getElementById("btnNext").disabled = idx === questions.length - 1;
+      document.getElementById("btnDoubt").textContent = doubts[idx] ? "Batal Ragu" : "Ragu-Ragu";
+      renderNumGrid();
+    }
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (currentIdx > 0) renderQuestion(currentIdx - 1);
+    });
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (currentIdx < questions.length - 1) renderQuestion(currentIdx + 1);
+    });
+    document.getElementById("btnDoubt").addEventListener("click", () => {
+      doubts[currentIdx] = !doubts[currentIdx];
+      renderQuestion(currentIdx);
+    });
+    document.getElementById("btnFinish").addEventListener("click", () => {
+      const answeredCount = questions.filter((_, i) => isAnswered(i)).length;
+      const confirmMsg = answeredCount < questions.length
+        ? `Anda baru menjawab ${answeredCount} dari ${questions.length} soal. Yakin ingin mengakhiri ujian?`
+        : "Apakah Anda yakin ingin mengakhiri ujian dan melihat hasil skor?";
+      if (confirm(confirmMsg)) finishExam();
+    });
+
+    function finishExam() {
+      clearInterval(timerInterval);
+      const usedSeconds = 60 * 60 - totalSeconds;
+      const usedM = Math.floor(usedSeconds / 60);
+      const usedS = usedSeconds % 60;
+
+      let benar = 0;
+      let salah = 0;
+      let kosong = 0;
+      const letters = ["A", "B", "C", "D"];
+
+      reviewData = questions.map((q, idx) => {
+        const userAns = answers[idx];
+        let isCorrect = false;
+        let userText = "Belum dijawab";
+        let keyText = "";
+
+        if (!isAnswered(idx)) {
+          kosong++;
+        } else if (q.type === "pg") {
+          isCorrect = userAns === q.answer;
+          userText = `${letters[userAns]}. ${q.options[userAns]}`;
+        } else if (q.type === "mcma") {
+          const sortedKey = [...q.answer].sort((a, b) => a - b);
+          isCorrect = JSON.stringify(userAns) === JSON.stringify(sortedKey);
+          userText = userAns.map(i => q.options[i]).join(" • ");
+        } else if (q.type === "kategori") {
+          isCorrect = q.answer.every((v, i) => userAns[i] === v);
+          userText = userAns.map((v, i) => `P${i + 1}: ${v === null ? "-" : q.labels[v]}`).join(" | ");
+        }
+
+        if (isAnswered(idx)) {
+          if (isCorrect) benar++;
+          else salah++;
+        }
+
+        if (q.type === "pg") keyText = `${letters[q.answer]}. ${q.options[q.answer]}`;
+        if (q.type === "mcma") keyText = q.answer.map(i => q.options[i]).join(" • ");
+        if (q.type === "kategori") keyText = q.answer.map((v, i) => `P${i + 1}: ${q.labels[v]}`).join(" | ");
+
+        return { q, isCorrect, isEmpty: !isAnswered(idx), userText, keyText };
+      });
+
+      const finalScore = Math.round((benar / questions.length) * 100);
+      document.getElementById("finalScore").textContent = finalScore;
+      document.getElementById("statBenar").textContent = benar;
+      document.getElementById("statSalah").textContent = salah;
+      document.getElementById("statKosong").textContent = kosong;
+      document.getElementById("resultStudentInfo").textContent =
+        `${student.nama} • Lahir: ${formatDate(student.tglLahir)} • ${student.sekolah}`;
+      document.getElementById("resultTimeInfo").textContent =
+        `Waktu pengerjaan: ${usedM} menit ${usedS} detik`;
+
+      examSection.classList.add("hidden");
+      timerBox.classList.add("hidden");
+      resultSection.classList.remove("hidden");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      filterReview("all");
+
+      // Kirim hasil ke Google Apps Script Web App
+      kirimKeSpreadsheet({
+        timestamp: new Date().toLocaleString("id-ID"),
+        nama: student.nama,
+        tglLahir: formatDate(student.tglLahir),
+        sekolah: student.sekolah,
+        skor: finalScore,
+        benar: benar,
+        salah: salah,
+        kosong: kosong,
+        waktuPengerjaan: `${usedM} menit ${usedS} detik`
+      });
+    }
+
+    async function kirimKeSpreadsheet(payload) {
+      const syncEl = document.getElementById("syncStatus");
+      try {
+        await fetch(WEB_APP_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: {
+            "Content-Type": "text/plain;charset=utf-8"
+          },
+          body: JSON.stringify(payload)
+        });
+        syncEl.textContent = "✅ Hasil ujian berhasil dikirim ke Spreadsheet";
+        syncEl.style.background = "rgba(22, 163, 74, 0.35)";
+      } catch (err) {
+        syncEl.textContent = "⚠️ Gagal mengirim otomatis. Silakan cetak/simpan PDF hasil.";
+        syncEl.style.background = "rgba(220, 38, 38, 0.35)";
+        console.error("Gagal mengirim ke Web App:", err);
+      }
+    }
+
+    function filterReview(mode) {
+      const container = document.getElementById("reviewContainer");
+      container.innerHTML = "";
+      const filtered = reviewData.filter(item => {
+        if (mode === "correct") return item.isCorrect;
+        if (mode === "wrong") return !item.isCorrect;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted);">Tidak ada soal pada kategori ini.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const div = document.createElement("div");
+        div.className = `review-card ${item.isCorrect ? "correct" : "wrong"}`;
+        div.innerHTML = `
+          <div class="review-meta">
+            <span>Soal No. ${item.q.id} (${item.q.type.toUpperCase()})</span>
+            <span class="status-tag ${item.isCorrect ? "tag-ok" : "tag-err"}">
+              ${item.isCorrect ? "✓ Benar" : item.isEmpty ? "— Kosong" : "✗ Salah"}
+            </span>
+          </div>
+          <div style="font-weight:600; margin-bottom:8px;">${item.q.text}</div>
+          <div style="font-size:0.9rem;">
+            <div><strong>Jawaban Anda:</strong> ${escapeHtml(item.userText)}</div>
+            <div><strong>Kunci Jawaban:</strong> <span style="color:var(--success); font-weight:600;">${escapeHtml(item.keyText)}</span></div>
+          </div>
+          <div class="explain-box"><strong>Pembahasan:</strong> ${item.q.explanation}</div>
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+    function formatDate(d) {
+      if (!d) return "-";
+      const [y, m, day] = d.split("-");
+      return `${day}-${m}-${y}`;
+    }
+  </script>
+</body>
+</html>
